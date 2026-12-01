@@ -1,4 +1,4 @@
-package net.aucutt.drinkwise.math
+package net.aucutt.drinkwise.util
 
 import net.aucutt.drinkwise.data.Drink
 import kotlin.time.Duration.Companion.days

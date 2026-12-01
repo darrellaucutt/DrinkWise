@@ -1,6 +1,5 @@
 package net.aucutt.drinkwise.ui
 
-import android.text.Layout.Alignment
 import android.util.Log
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -20,23 +18,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import net.aucutt.drinkwise.MainActivity
 import net.aucutt.drinkwise.R
 import net.aucutt.drinkwise.data.Drink
 import net.aucutt.drinkwise.data.DrinkViewModel
-import net.aucutt.drinkwise.math.StandardDrink
+import net.aucutt.drinkwise.util.StandardDrink
 import net.aucutt.drinkwise.ui.theme.DrinkWiseTheme
 import kotlin.time.Duration.Companion.days
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.fromHtml
-import net.aucutt.drinkwise.math.StandardDrink.TAG
+import net.aucutt.drinkwise.util.StandardDrink.TAG
 
 @Composable
 fun HomeScreen(

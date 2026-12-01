@@ -42,8 +42,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import net.aucutt.drinkwise.R
 import net.aucutt.drinkwise.data.Drink
 import net.aucutt.drinkwise.data.DrinkViewModel
-import net.aucutt.drinkwise.math.StandardDrink
-import net.aucutt.drinkwise.math.StandardDrink.TAG
+import net.aucutt.drinkwise.util.StandardDrink
+import net.aucutt.drinkwise.util.StandardDrink.TAG
 import net.aucutt.drinkwise.ui.theme.DrinkWiseTheme
 
 @OptIn(ExperimentalMaterial3Api::class)

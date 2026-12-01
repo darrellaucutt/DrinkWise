@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import net.aucutt.drinkwise.R
 import net.aucutt.drinkwise.data.DrinkViewModel
-import net.aucutt.drinkwise.math.StandardDrink.TAG
+import net.aucutt.drinkwise.util.StandardDrink.TAG
 import net.aucutt.drinkwise.ui.theme.DrinkWiseTheme
 import kotlin.time.Duration.Companion.days
 

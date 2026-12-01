@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.aucutt.drinkwise.DrinkWiseApplication
-import net.aucutt.drinkwise.math.StandardDrink
+import net.aucutt.drinkwise.util.StandardDrink
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.days
 
