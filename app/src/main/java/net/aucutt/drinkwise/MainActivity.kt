@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     @Composable
-    private fun DrinkWiseApp(drinkViewModel : DrinkViewModel = viewModel()) {
+    private fun DrinkWiseApp(drinkViewModel: DrinkViewModel = viewModel()) {
         val navController = rememberNavController()
         NavHost(
             navController = navController,
@@ -52,26 +52,22 @@ class MainActivity : ComponentActivity() {
             composable<HomeRoute> {
                 HomeScreen(
                     { navController.navigate(AddDrinkRoute) },
-                    onListDrinks = {navController.navigate(ListDrinksRoute)},
+                    onListDrinks = { navController.navigate(ListDrinksRoute) },
                     onGenerateTestData = { drinkViewModel.generateTestData() }
                 )
             }
             composable<AddDrinkRoute> {
                 AddDrinkScreen(
-                    onBack =  { navController.popBackStack() }
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable<ListDrinksRoute> {
                 ListDrinksScreen(
-                    onBack =  { navController.popBackStack() }
+                    onBack = { navController.popBackStack() }
                 )
             }
         }
     }
 
-
-    companion object {
-         const val TAG = "DrinkWise"  //TODO move this to something more global
-    }
 }
 

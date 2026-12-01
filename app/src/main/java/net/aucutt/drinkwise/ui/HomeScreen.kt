@@ -33,7 +33,10 @@ import net.aucutt.drinkwise.math.StandardDrink
 import net.aucutt.drinkwise.ui.theme.DrinkWiseTheme
 import kotlin.time.Duration.Companion.days
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.fromHtml
+import net.aucutt.drinkwise.math.StandardDrink.TAG
 
 @Composable
 fun HomeScreen(
@@ -44,10 +47,10 @@ fun HomeScreen(
     drinkModel: DrinkViewModel = viewModel()
 ) {
     val drinks by drinkModel.drinks.collectAsStateWithLifecycle()
-    for (drink in drinks) {
-        Log.d(MainActivity.TAG, "Drink ${drink.date}")
+    for ((_, date) in drinks) {
+        Log.d(TAG, "Drink $date")
     }
-    Log.d(MainActivity.TAG, "Number of drinks ${drinks.size}")
+    Log.d(TAG, "Number of drinks ${drinks.size}")
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -73,18 +76,24 @@ fun HomeScreenContent(
     onResetDrinks: () -> Unit = {},
     onGenerateTestData: () -> Unit = {}
 ) {
-    val standardDrinks = StandardDrink.computeTotalForWeek(drinks)
+    val standardDrinksForTheWeek = StandardDrink.computeTotalForWeek(drinks)
+    val standardDrinksForThDay = StandardDrink.computeTotalForDay(drinks)
+
     var isDataTextExpanded by remember { mutableStateOf(false) }
-    var isData1TextExpanded by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = stringResource(R.string.home_screen_week_totals, standardDrinks)
+            text = stringResource(R.string.home_screen_week_totals, standardDrinksForTheWeek)
 
         )
+        Text(
+            text = stringResource(R.string.home_screen_24hr_totals, standardDrinksForThDay)
+
+        )
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -108,8 +117,8 @@ fun HomeScreenContent(
             Text(
                 text =
                     when (isDataTextExpanded) {
-                        true -> stringResource(R.string.home_screen_data)
-                        false -> stringResource(R.string.home_screen_data_short)
+                        true -> AnnotatedString.fromHtml(stringResource(R.string.home_screen_data))
+                        false -> AnnotatedString(stringResource(R.string.home_screen_data_short))
                     },
                 fontStyle = FontStyle.Italic
             )

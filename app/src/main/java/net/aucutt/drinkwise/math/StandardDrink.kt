@@ -1,11 +1,10 @@
 package net.aucutt.drinkwise.math
 
 import net.aucutt.drinkwise.data.Drink
+import kotlin.time.Duration.Companion.days
 
 object StandardDrink {
 
-
-    const val NIA_URL="https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/basics-defining-how-much-alcohol-too-much#pub-toc4"
     enum class DrinkType(val displayText: String) {
         WINE("Wine"),
         BEER("Beer"),
@@ -33,18 +32,22 @@ object StandardDrink {
 
     fun computeTotalForWeek(drinks : List<Drink>) :Float {
         var total  = 0f
-        for( drink in drinks ) {
-            total += drink.drinkWeight
-        }
-        return total
-    }
-    //I think I want to allow them to select a time period.
-    fun computeTotalForDay(drinks : List<Drink>) :Float {
-        var total  = 0f
-        for( drink in drinks ) {
+        drinks.forEach { drink ->
             total += drink.drinkWeight
         }
         return total
     }
 
+    fun computeTotalForDay(drinks : List<Drink>) :Float {
+        //Day window is currently a 24 hour window.
+        val twentyFourHoursAgo = System.currentTimeMillis() - 1.days.inWholeMilliseconds
+        var total  = 0f
+        drinks.filter{ it.date > twentyFourHoursAgo }.forEach { drink ->
+            total += drink.drinkWeight
+        }
+
+        return total
+    }
+
+    const val TAG = "DrinkWise"
 }
